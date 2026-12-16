@@ -1,79 +1,33 @@
-# Obsidian pour IA
+# Obsidian for AI
 
-**Français** · [English](README.en.md)
+**Talk to your Obsidian notes.**
 
-Un outil qui permet à ton IA de **lire et d'écrire des notes dans ton coffre Obsidian**, sans jamais pouvoir sortir de ce dossier.
+Let your AI save, read and search your vault. It can't touch anything outside it, and it never deletes.
 
-Tu dis « Note cette idée dans Obsidian » ou « Qu'est-ce que j'ai écrit sur mon projet de voyage ? », et l'IA le fait.
+> **You:** Save this idea in Obsidian: a weekly review every Sunday evening.
+> **AI:** Done. I created *From AI/2026-01-15 Weekly review.md*.
+>
+> **You:** What did I write about my trip to Japan?
+> **AI:** You have 3 notes on it. The latest one lists Kyoto, Nara and...
 
-Il se branche sur [Open WebUI](https://github.com/open-webui/open-webui), une interface de discussion gratuite qui tourne sur ton ordinateur. Elle marche avec des IA locales (gratuites, via Ollama) ou avec ChatGPT, Claude, Gemini et Mistral par **clé API** (payée à l'usage, différente d'un abonnement classique).
+Works in [Open WebUI](https://github.com/open-webui/open-webui), the free chat app that runs local models or ChatGPT, Claude, Gemini and Mistral.
 
-## Ce que l'IA peut faire
+## Install
 
-| Action | Exemple de demande |
-|---|---|
-| Créer une note | « Note ma liste de courses dans Obsidian » |
-| Ajouter à une note | « Ajoute ça à la fin de ma note Idées » |
-| Lire une note | « Relis ma note sur le budget et résume-la » |
-| Chercher des notes | « Quelles notes parlent de vacances ? » |
+1. In Open WebUI: **Workspace → Tools → +**. Paste the content of [`obsidian_tool.py`](obsidian_tool.py), save.
+2. Click the tool's gear icon and set **vault_path** to your vault folder.
+3. In a chat, turn the **Obsidian** tool on. Done.
 
-Les nouvelles notes vont dans un dossier « From AI » de ton coffre (modifiable), avec la date dans le nom. L'outil ne supprime jamais rien.
+## Why you'll like it
 
-## Sécurité
+- **Just ask.** Write, add to, read or find notes in plain words.
+- **Safe by design.** Locked to your vault, hidden folders off limits, a read-only switch if you want it.
+- **Any model.** Local and free with Ollama, or your favorite cloud AI.
 
-- L'IA ne voit que ton coffre. Tout chemin qui en sort est refusé.
-- Les dossiers cachés (`.obsidian`, `.git`) sont interdits.
-- Un interrupteur dans les réglages met le coffre en lecture seule.
+## More
 
-## Installation (2 minutes)
+[Full guide](docs/GUIDE.md): Docker setup, settings, Claude Desktop, tests.
 
-1. Dans Open WebUI, va dans **Espace de travail → Outils**, clique sur **+**. Donne le nom **Obsidian** (et l'identifiant `obsidian` s'il est demandé), efface le code d'exemple et colle tout le contenu du fichier [`obsidian_tool.py`](obsidian_tool.py). Clique sur **Enregistrer**.
-2. Clique sur l'icône **roue dentée** de l'outil et remplis **vault_path** avec le chemin de ton coffre, par exemple `C:\Users\toi\Documents\MonCoffre` (Windows) ou `/Users/toi/MonCoffre` (Mac). Enregistre.
-3. Dans une discussion, active l'outil **Obsidian** (bouton **+** ou icône d'outils sous la zone de message). C'est prêt.
+MIT license.
 
-Si Open WebUI tourne dans Docker, il ne voit pas tes dossiers par défaut. Il faut recréer le conteneur en y ajoutant ton coffre (tes discussions sont gardées dans le volume `open-webui`) :
-
-```
-docker rm -f open-webui
-docker run -d -p 3000:8080 -v open-webui:/app/backend/data -v "/chemin/de/ton/coffre:/vault" --name open-webui ghcr.io/open-webui/open-webui:main
-```
-
-Puis mets `/vault` dans **vault_path**.
-
-Astuce : si l'IA n'utilise pas l'outil, ouvre les réglages du modèle et règle **Appel de fonctions** sur **Natif**.
-
-## Réglages
-
-| Réglage | Rôle | Par défaut |
-|---|---|---|
-| `vault_path` | Chemin du coffre Obsidian | vide (obligatoire) |
-| `default_folder` | Dossier des nouvelles notes | `From AI` |
-| `allow_writing` | Autoriser l'écriture | oui |
-
-## Tu utilises Claude Desktop plutôt qu'Open WebUI ?
-
-Pas besoin de cet outil : le serveur officiel « filesystem » fait la même chose. Dans Claude Desktop, ouvre **Réglages → Développeur → Modifier la configuration**. Si le fichier est vide, colle ce qui suit ; s'il contient déjà `"mcpServers"`, ajoute seulement le bloc `"obsidian"` à l'intérieur. Sur Windows, chaque `\` du chemin doit être doublé, comme dans l'exemple.
-
-```json
-{
-  "mcpServers": {
-    "obsidian": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-filesystem", "C:\\Users\\toi\\Documents\\MonCoffre"]
-    }
-  }
-}
-```
-
-Il faut [Node.js](https://nodejs.org) installé. Redémarre Claude Desktop. Attention : ce serveur peut aussi lire les dossiers cachés du coffre.
-
-## Vérifier que tout marche (facultatif)
-
-```
-pip install pydantic
-python3 tests/test_obsidian_tool.py   (python sur Windows)
-```
-
-## Licence
-
-[MIT](LICENSE) : libre d'utilisation, de modification et de partage.
+[Version française](README.fr.md)

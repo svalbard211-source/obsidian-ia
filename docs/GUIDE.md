@@ -1,12 +1,4 @@
-# Obsidian for AI
-
-[Français](README.md) · **English**
-
-A tool that lets your AI **read and write notes in your Obsidian vault**, and never step outside that folder.
-
-Say "Save this idea in Obsidian" or "What did I write about my travel plans?", and the AI does it.
-
-It plugs into [Open WebUI](https://github.com/open-webui/open-webui), a free chat interface that runs on your computer. It works with local models (free, through Ollama) or with ChatGPT, Claude, Gemini and Mistral through an **API key** (pay-as-you-go, separate from a regular subscription).
+# Obsidian for AI: full guide
 
 ## What the AI can do
 
@@ -27,7 +19,7 @@ New notes go into a "From AI" folder of your vault (configurable), with the date
 
 ## Install (2 minutes)
 
-1. In Open WebUI, go to **Workspace → Tools**, click **+**. Name it **Obsidian** (and give the ID `obsidian` if asked), delete the sample code and paste the whole content of [`obsidian_tool.py`](obsidian_tool.py). Click **Save**.
+1. In Open WebUI, go to **Workspace → Tools**, click **+**. Name it **Obsidian** (and give the ID `obsidian` if asked), delete the sample code and paste the whole content of [`obsidian_tool.py`](../obsidian_tool.py). Click **Save**.
 2. Click the tool's **gear** icon and fill in **vault_path** with the path of your vault, e.g. `C:\Users\you\Documents\MyVault` or `/home/you/MyVault`. Save.
 3. In a chat, turn on the **Obsidian** tool (the **+** button or tools icon under the message box). Done.
 
@@ -76,4 +68,4 @@ python3 tests/test_obsidian_tool.py   (python on Windows)
 
 ## License
 
-[MIT](LICENSE): free to use, change and share.
+[MIT](../LICENSE): free to use, change and share.
