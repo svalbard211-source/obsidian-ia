@@ -3,7 +3,6 @@ title: Obsidian
 description: Let the AI read and write notes in your Obsidian vault, and nowhere else.
 version: 1.0.0
 license: MIT
-requirements:
 """
 
 import re
@@ -137,6 +136,9 @@ class Tools:
             for f in sorted(base.rglob("*.md")):
                 rel = f.relative_to(vault)
                 if any(part.startswith(".") for part in rel.parts):
+                    continue
+                real = f.resolve()
+                if vault not in real.parents:  # link pointing outside the vault
                     continue
                 if word and word not in f.name.lower():
                     continue
